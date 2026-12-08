@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Día 2 · Tirón</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body data-day="dia2">
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-group">
+        <a href="index.html" class="btn-inicio">← Inicio</a>
+        <div class="nav-pills">
+          <a href="diaUno.html" class="nav-pill active">D1</a>
+          <a href="diaDos.html" class="nav-pill">D2</a>
+          <a href="diaTres.html" class="nav-pill">D3</a>
+          <a href="diaCuatro.html" class="nav-pill">D4</a>
+        </div>
+      </div>
+
+      <div class="timer-box">
+        <span id="timer-time" class="timer-time">1:00</span>
+        <button id="t-60" class="t-btn accent" type="button">60s</button>
+        <button id="t-90" class="t-btn" type="button">90s</button>
+        <button id="t-reset" class="t-btn" type="button">↺</button>
+        <div id="timer-bar" class="timer-progress-bar"></div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header id="day-hero" class="hero-panel"></header>
+
+    <div class="session-bar">
+      <div class="progress-wrap">
+        <div class="progress-labels">
+          <span>Progreso de la sesión</span>
+          <span id="progress-text">0 / 6 ejercicios</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+      <button id="reset-session" class="btn-outline" type="button">Reiniciar checks</button>
+    </div>
+
+    <div id="day-warmup" class="warmup-box"></div>
+    <section id="exercises-grid" class="exercises-grid"></section>
+  </main>
+
+  <script src="js/rutina.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

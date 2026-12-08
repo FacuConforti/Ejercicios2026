@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rutina Hipertrofia — Inicio</title>
+  <link rel="stylesheet" href="styles/styles.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-group">
+        <a href="index.html" class="btn-inicio active">Inicio</a>
+        <div class="nav-pills">
+          <a href="diaUno.html" class="nav-pill">D1</a>
+          <a href="diaDos.html" class="nav-pill">D2</a>
+          <a href="diaTres.html" class="nav-pill">D3</a>
+          <a href="diaCuatro.html" class="nav-pill">D4</a>
+        </div>
+      </div>
+
+      <div class="timer-box">
+        <span id="timer-time" class="timer-time">1:00</span>
+        <button id="t-60" class="t-btn accent" type="button">60s</button>
+        <button id="t-90" class="t-btn" type="button">90s</button>
+        <button id="t-reset" class="t-btn" type="button">↺</button>
+        <div id="timer-bar" class="timer-progress-bar"></div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero-panel">
+      <span class="badge-pill">Plan Hipertrofia</span>
+      <h1>Entrenamiento de Volumen &amp; Densidad</h1>
+      <p>Sesiones de 45 a 50 minutos. 5 minutos de entrada en calor + 5 a 6 ejercicios efectivos con descansos cortos.</p>
+
+      <div class="kpi-grid">
+        <div class="kpi-item">
+          <span>Frecuencia</span>
+          <strong>3–4 Días / Sem</strong>
+        </div>
+        <div class="kpi-item">
+          <span>Duración</span>
+          <strong>45–50 Min</strong>
+        </div>
+        <div class="kpi-item">
+          <span>Esquema</span>
+          <strong>3 × 8 Reps</strong>
+        </div>
+        <div class="kpi-item">
+          <span>Descanso</span>
+          <strong>Máx 60s</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="phase-banner">
+      <div>
+        <strong id="phase-title">Semanas 1 a 3 · Adaptación y Técnica</strong>
+        <span id="phase-desc">3 × 8 sin llegar al fallo (2–3 reps en recámara). Controlá la bajada y respetá los 60s de descanso.</span>
+      </div>
+      <button id="phase-btn" class="btn-outline" type="button">Cambiar Fase</button>
+    </section>
+
+    <section class="days-grid">
+      <a href="diaUno.html" class="day-card">
+        <div>
+          <div class="day-header">
+            <span class="day-tag">Día 1</span>
+            <span class="day-meta">Lunes</span>
+          </div>
+          <h2>Empuje</h2>
+          <p>Pecho superior y medio, deltoide anterior/lateral y tríceps.</p>
+        </div>
+        <div class="day-footer">
+          <span>Cardio + 6 ejercicios</span>
+          <span class="go">Abrir →</span>
+        </div>
+      </a>
+
+      <a href="diaDos.html" class="day-card">
+        <div>
+          <div class="day-header">
+            <span class="day-tag">Día 2</span>
+            <span class="day-meta">Miércoles</span>
+          </div>
+          <h2>Tirón</h2>
+          <p>Amplitud y densidad de espalda, deltoide posterior y bíceps.</p>
+        </div>
+        <div class="day-footer">
+          <span>Cardio + 6 ejercicios</span>
+          <span class="go">Abrir →</span>
+        </div>
+      </a>
+
+      <a href="diaTres.html" class="day-card">
+        <div>
+          <div class="day-header">
+            <span class="day-tag">Día 3</span>
+            <span class="day-meta">Viernes</span>
+          </div>
+          <h2>Piernas</h2>
+          <p>Cuádriceps, isquiosurales, glúteos y gemelos.</p>
+        </div>
+        <div class="day-footer">
+          <span>Cardio + 5 ejercicios</span>
+          <span class="go">Abrir →</span>
+        </div>
+      </a>
+
+      <a href="diaCuatro.html" class="day-card">
+        <div>
+          <div class="day-header">
+            <span class="day-tag extra">Día 4 · Extra</span>
+            <span class="day-meta">Sáb / Dom</span>
+          </div>
+          <h2>Hombros &amp; Brazos</h2>
+          <p>Refuerzo de torso, deltoide lateral, bíceps y tríceps.</p>
+        </div>
+        <div class="day-footer">
+          <span>Cardio + 5 ejercicios</span>
+          <span class="go">Abrir →</span>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
