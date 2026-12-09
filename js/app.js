@@ -154,9 +154,9 @@ function renderDayPage() {
             <div class="specs-row">
               <span class="volume-badge">${ej.series} · ${ej.descanso}</span>
               <div class="sets-row" aria-label="Series completadas">
-                <button class="set-pill" type="button">1</button>
-                <button class="set-pill" type="button">2</button>
-                <button class="set-pill" type="button">3</button>
+                <button class="set-pill" data-set="0" type="button">1</button>
+                <button class="set-pill" data-set="1" type="button">2</button>
+                <button class="set-pill" data-set="2" type="button">3</button>
               </div>
             </div>
           </div>
@@ -165,7 +165,6 @@ function renderDayPage() {
     })
     .join('');
 
-  // Fallback SVG si falta el archivo local o falla la URL externa
   gridEl.querySelectorAll('img').forEach((img) => {
     img.addEventListener('error', () => {
       const svg = `
@@ -179,7 +178,17 @@ function renderDayPage() {
     });
   });
 
-  // Control de series y barra de progreso
+  const d = new Date();
+  const checksKey = `gym_checks_${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}_${dayKey}`;
+  let savedChecks = {};
+  try {
+    savedChecks = JSON.parse(localStorage.getItem(checksKey) || '{}');
+  } catch (_) {}
+
+  const saveChecks = () => {
+    localStorage.setItem(checksKey, JSON.stringify(savedChecks));
+  };
+
   const totalEjercicios = data.ejercicios.length;
   const progressText = document.getElementById('progress-text');
   const progressFill = document.getElementById('progress-fill');
@@ -193,12 +202,36 @@ function renderDayPage() {
 
   gridEl.querySelectorAll('.exercise-card').forEach((card) => {
     const pills = card.querySelectorAll('.set-pill');
+    const exId = card.dataset.id;
+
+    if (Array.isArray(savedChecks[exId])) {
+      pills.forEach((pill, i) => {
+        if (savedChecks[exId][i]) pill.classList.add('checked');
+      });
+      if (Array.from(pills).every((p) => p.classList.contains('checked'))) {
+        card.classList.add('is-done');
+      }
+    }
+
     pills.forEach((pill) => {
       pill.addEventListener('click', () => {
         pill.classList.toggle('checked');
-        const allChecked = Array.from(pills).every((p) => p.classList.contains('checked'));
+        const states = Array.from(pills).map((p) => p.classList.contains('checked'));
+        savedChecks[exId] = states;
+        saveChecks();
+
+        const allChecked = states.every(Boolean);
         card.classList.toggle('is-done', allChecked);
         updateProgress();
+
+        if (allChecked && window.GachaSystem) {
+          window.GachaSystem.rewardExercise(exId);
+
+          const completedCount = gridEl.querySelectorAll('.exercise-card.is-done').length;
+          if (completedCount === totalEjercicios) {
+            window.GachaSystem.rewardFullSession(dayKey);
+          }
+        }
       });
     });
   });
@@ -207,7 +240,16 @@ function renderDayPage() {
     resetSessionBtn.addEventListener('click', () => {
       gridEl.querySelectorAll('.set-pill').forEach((p) => p.classList.remove('checked'));
       gridEl.querySelectorAll('.exercise-card').forEach((c) => c.classList.remove('is-done'));
+      savedChecks = {};
+      saveChecks();
       updateProgress();
+
+      if (window.GachaSystem && typeof window.GachaSystem.resetDayLog === 'function') {
+        window.GachaSystem.resetDayLog(
+          dayKey,
+          data.ejercicios.map((e) => e.id)
+        );
+      }
     });
   }
 

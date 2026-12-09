@@ -19,12 +19,18 @@
         </div>
       </div>
 
-      <div class="timer-box">
-        <span id="timer-time" class="timer-time">1:00</span>
-        <button id="t-60" class="t-btn accent" type="button">60s</button>
-        <button id="t-90" class="t-btn" type="button">90s</button>
-        <button id="t-reset" class="t-btn" type="button">↺</button>
-        <div id="timer-bar" class="timer-progress-bar"></div>
+      <div class="nav-right">
+        <button id="nav-gacha-btn" class="gacha-pill" type="button" title="Abrir Gachapón y Mascotas">
+          <span>🪙</span><span>100 pts</span>
+        </button>
+
+        <div class="timer-box">
+          <span id="timer-time" class="timer-time">1:00</span>
+          <button id="t-60" class="t-btn accent" type="button">60s</button>
+          <button id="t-90" class="t-btn" type="button">90s</button>
+          <button id="t-reset" class="t-btn" type="button">↺</button>
+          <div id="timer-bar" class="timer-progress-bar"></div>
+        </div>
       </div>
     </div>
   </nav>
@@ -61,6 +67,27 @@
         <span id="phase-desc">3 × 8 sin llegar al fallo (2–3 reps en recámara). Controlá la bajada y respetá los 60s de descanso.</span>
       </div>
       <button id="phase-btn" class="btn-outline" type="button">Cambiar Fase</button>
+    </section>
+
+    <section id="pet-lounge-section" class="lounge-card">
+      <div class="lounge-header">
+        <div class="lounge-title-wrap">
+          <h2>Salón de Mascotas 3D</h2>
+          <span id="lounge-count" class="lounge-count">0/3 en salón</span>
+        </div>
+        <div class="lounge-actions">
+          <button class="btn-outline" type="button" onclick="window.GachaSystem && window.GachaSystem.open()">
+            Gachapón y Colección
+          </button>
+        </div>
+      </div>
+
+      <div id="lounge-roster" class="lounge-roster"></div>
+
+      <div id="pet-lounge-canvas" class="lounge-canvas">
+        <div id="lounge-bubbles-layer" class="lounge-bubbles-layer"></div>
+        <span class="lounge-hint">Arrastrá para girar · Tocá una mascota</span>
+      </div>
     </section>
 
     <section class="days-grid">
@@ -126,6 +153,9 @@
     </section>
   </main>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/gacha.js"></script>
+  <script src="js/lounge3d.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

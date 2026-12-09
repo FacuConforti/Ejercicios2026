@@ -16,7 +16,7 @@ const RUTINA_DATA = {
         musculo: "Pectoral superior · Deltoide anterior",
         series: "3 series × 8 reps",
         descanso: "60–90s",
-        gif: "", // Pegá acá la URL externa del GIF si querés reemplazar el local
+        gif: "",
         localImg: "img/Press Inclinado Mancuernas.gif"
       },
       {
