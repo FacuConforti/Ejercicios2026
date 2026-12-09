@@ -14,3 +14,6 @@ Proyecto web estático listo para levantar localmente o desplegar directamente e
 
 ## Cómo personalizar GIFs o ejercicios
 Abrí `js/rutina.js`. En cada ejercicio podés pegar una URL externa dentro de `gif: "https://..."` o dejarlo vacío (`gif: ""`) para que cargue automáticamente la imagen local de `img/`.
+
+
+https://facuconforti.github.io/Ejercicios2026/
